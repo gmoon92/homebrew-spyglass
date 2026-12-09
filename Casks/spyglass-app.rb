@@ -8,13 +8,13 @@
 #   표시를 지운다(postflight_steps, Homebrew 7+). homebrew/cask 공식 저장소는 2026-09-01 부터 이런 앱을 받지 않으므로
 #   개인 tap(gmoon92/homebrew-spyglass)에서만 배포한다.
 #
-# 갱신: 릴리스마다 version 과 두 sha256 을 바꾼다(release.yml desktop 잡이 값을 출력한다).
+# 갱신: 릴리스마다 scripts/update-tap.sh 가 이 파일을 tap 에 복사하고 version 과 두 sha256 만 채운다(이 파일이 단일 출처).
 cask "spyglass-app" do
   arch arm: "arm64", intel: "x64"
 
-  version "4.14.1"
-  sha256 arm:   "1d207eecb034e7afff49d28ab23ea5f18a15419e00edb242fb41319c1bea8605",
-         intel: "d3cb5b45af8d33a7667235d649a3b104fdc131c6bcac260d9827b54abbfb36c4"
+  version "4.15.0"
+  sha256 arm:   "c67900d7ad493db5430f9f8460b7e5f2f573938bf9750a035647be4cfa94985d",
+         intel: "187985fd8656c685c20b2ee01a73ec84085b8de5f5a23e114d770fb34f63608f"
 
   url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-app-#{version}-#{arch}.zip"
   name "Claude Spyglass"

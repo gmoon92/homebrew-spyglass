@@ -29,12 +29,13 @@
 # 플랫폼 (macOS 전용):
 #   - darwin-arm64 / darwin-x64 2개 url+sha256.
 #   - ⚠️ url 은 release.yml 산출물 이름(spyglass-<v>-darwin-<arch>.tar.gz)에 의존.
-#     update-formula.yml(D4)이 두 arch sha256 을 자동 갱신하므로 형식 변경 금지.
+#     scripts/update-tap.sh 가 version 줄과 on_arm/on_intel 블록의 sha256 줄을 채우므로 그 형식은 바꾸지 말 것.
+#   - 이 파일(tap-template)이 단일 출처다. tap 저장소의 사본을 직접 고치지 말 것.
 
 class Spyglass < Formula
   desc "Local observability for Claude Code (token, cost, anomaly)"
   homepage "https://github.com/gmoon92/claude-spyglass"
-  version "4.14.1"
+  version "4.15.0"
   license "MIT" # ※ 본 repo 의 실제 LICENSE 와 일치하도록 갱신
 
   # ⚠️ on_macos 안에 on_arm/on_intel 중첩 — top-level on_arm 만 쓰면 Linux ARM 머신이
@@ -42,11 +43,11 @@ class Spyglass < Formula
   on_macos do
     on_arm do
       url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-#{version}-darwin-arm64.tar.gz"
-      sha256 "79dc3b99e1d5f04189ebcbfb309669f5e2bf26fb23e488a81373b6b48d75d8f9"
+      sha256 "6555090613fb06bf7b187b63c9a9471f8424b832bb3e567eccf8cb1811320e3c"
     end
     on_intel do
       url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-#{version}-darwin-x64.tar.gz"
-      sha256 "a834c080d4c1772b91395fe16a45a3e34ae882579eda457592b1988c457dc46e"
+      sha256 "049c882e6602de119cf7f9dd97db80daf18d440b6a450f5da8bd64294bbb3165"
     end
   end
 
