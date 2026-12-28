@@ -15,7 +15,8 @@
 #     NODE_PATH 주입으로 graph projection 이 native 를 찾는다. 실패 시 SQLite 자동 폴백.
 #
 # 호출 흐름:
-#   brew tap gmoon92/claude-code-spyglass
+#   brew tap gmoon92/spyglass
+#   brew trust gmoon92/spyglass            →  비공식 tap 신뢰(trust 명령이 없는 brew 면 생략)
 #   brew install spyglass                  →  tarball 다운로드 → bin/share 배치
 #   spyglass start                         →  background daemonize wrapper
 #   spyglass status / stop                 →  PID/LISTEN 기반 lifecycle
@@ -35,7 +36,7 @@
 class Spyglass < Formula
   desc "Local observability for Claude Code (token, cost, anomaly)"
   homepage "https://github.com/gmoon92/claude-spyglass"
-  version "5.4.2"
+  version "5.4.3"
   license "MIT" # ※ 본 repo 의 실제 LICENSE 와 일치하도록 갱신
 
   # ⚠️ on_macos 안에 on_arm/on_intel 중첩 — top-level on_arm 만 쓰면 Linux ARM 머신이
@@ -43,11 +44,11 @@ class Spyglass < Formula
   on_macos do
     on_arm do
       url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-#{version}-darwin-arm64.tar.gz"
-      sha256 "d72380d5178bcb0c84f0ea3a6ad229aa9a61960d77311280acf3518820687438"
+      sha256 "891cc7d0f48c49aad4fe0d5355a84994eb6bf7f233b2ed704db7fd663eb94f6a"
     end
     on_intel do
       url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-#{version}-darwin-x64.tar.gz"
-      sha256 "d92c6e755b859bd7ae5c0811664d37d7da7648676142578e779cef1987c718fb"
+      sha256 "23e398229eb54717098d44327aeece84997d371c3f9ce540b408f43311bdaaa3"
     end
   end
 
