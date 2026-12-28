@@ -6,6 +6,7 @@
 
 ```bash
 brew tap gmoon92/spyglass
+brew trust gmoon92/spyglass      # 비공식 tap 은 한 번 신뢰해야 합니다(trust 명령이 없는 brew 면 건너뜁니다)
 
 # 데스크톱 앱 (Dock 앱)
 brew install --cask spyglass-app
