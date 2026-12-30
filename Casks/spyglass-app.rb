@@ -12,9 +12,9 @@
 cask "spyglass-app" do
   arch arm: "arm64", intel: "x64"
 
-  version "5.5.0"
-  sha256 arm:   "4632262aeb6162a0e1474d1a01ee322d9df0b5e68e5d546e317c7b5d8005d42a",
-         intel: "f21c337e3d4cdbbd394602e77974b7f292f8887b86d664ae7a034a9eca3c3a0a"
+  version "5.6.0"
+  sha256 arm:   "63d2fd179c9a1b8bcaf791d4febca939d402780ce70f128e0c7fcfe63918a4ac",
+         intel: "fe4f265cab628c77f9b7522356a99b1e19cceae628c5d41a5e3afe5f4b4a9aea"
 
   url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-app-#{version}-#{arch}.zip"
   name "Claude Spyglass"
