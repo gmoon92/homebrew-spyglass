@@ -25,7 +25,7 @@
 #
 # 비범위:
 #   - 코드 서명 / Apple Developer ID 는 미적용. ad-hoc codesign 으로만 서명되어 있음.
-#   - windows/linux 미지원 — release.yml 이 macOS 전용(darwin arm64/x64)으로 축소됨(e1f8266).
+#   - windows/linux 미지원 — release.yml 이 macOS 전용(darwin arm64/x64)으로 축소됨(2030b3a).
 #
 # 플랫폼 (macOS 전용):
 #   - darwin-arm64 / darwin-x64 2개 url+sha256.
@@ -36,7 +36,7 @@
 class Spyglass < Formula
   desc "Local observability for Claude Code (token, cost, anomaly)"
   homepage "https://github.com/gmoon92/claude-spyglass"
-  version "5.4.4"
+  version "5.5.0"
   license "MIT" # ※ 본 repo 의 실제 LICENSE 와 일치하도록 갱신
 
   # ⚠️ on_macos 안에 on_arm/on_intel 중첩 — top-level on_arm 만 쓰면 Linux ARM 머신이
@@ -44,11 +44,11 @@ class Spyglass < Formula
   on_macos do
     on_arm do
       url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-#{version}-darwin-arm64.tar.gz"
-      sha256 "d3188d33b7c37fc0bae87dcfc285dfc67eac9560829d30b43fc145bd38b7380c"
+      sha256 "6f31a8aa7b75b0d5a8ffd3a14c7c6f75cbb2c09909a14eb747e80525c72697d3"
     end
     on_intel do
       url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-#{version}-darwin-x64.tar.gz"
-      sha256 "b2293ba0de4cb42bfecdadced878a152501ef9501527a9ffa2c8be5f99aadb36"
+      sha256 "f07610fbff139b14a1f7a3a9e76f78a480425a562b74553fb6d4eb0c2e2328d0"
     end
   end
 
