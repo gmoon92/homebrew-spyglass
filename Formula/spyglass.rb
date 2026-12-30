@@ -36,7 +36,7 @@
 class Spyglass < Formula
   desc "Local observability for Claude Code (token, cost, anomaly)"
   homepage "https://github.com/gmoon92/claude-spyglass"
-  version "5.6.1"
+  version "5.7.0"
   license "MIT" # ※ 본 repo 의 실제 LICENSE 와 일치하도록 갱신
 
   # ⚠️ on_macos 안에 on_arm/on_intel 중첩 — top-level on_arm 만 쓰면 Linux ARM 머신이
@@ -44,11 +44,11 @@ class Spyglass < Formula
   on_macos do
     on_arm do
       url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-#{version}-darwin-arm64.tar.gz"
-      sha256 "2e1725b58e30c0acb06827769974ccf985576c064819686fdca415064f8dad2a"
+      sha256 "1d5e23dfee006e71aeb4ba713255bd3fde77172a828600b9f2aad36aa5661d1d"
     end
     on_intel do
       url "https://github.com/gmoon92/claude-spyglass/releases/download/v#{version}/spyglass-#{version}-darwin-x64.tar.gz"
-      sha256 "7344023f101c1380e5b0823b886b89c4cb7f37a787c2e69624db04cac862bf52"
+      sha256 "e0e07ce54286a43fef186bb36ab26891d780d77701268a21432c37be67cede89"
     end
   end
 
