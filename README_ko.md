@@ -32,7 +32,7 @@ Mac, [Claude Code](https://code.claude.com/docs), [Homebrew](https://brew.sh) �
 
 ## 서버만 설치
 
-앱에 서버가 들어 있어서 대부분은 따로 설치하지 않아도 됩니다. 로그인할 때 서버가 저절로 켜지고, 앱을 열지 않아도 계속 기록하게 하려면 설치하세요. Claude Code 와 연결하고 기록을 보는 일은 앱에서 합니다.
+앱에 Claude Code 로 한 일을 기록하는 서버가 들어 있어서, 대부분은 서버를 따로 설치하지 않아도 됩니다. Mac 에 로그인할 때 서버가 저절로 켜지고 앱을 열지 않아도 계속 기록하게 하려면 서버를 따로 설치하세요. Claude Code 연결과 기록 보기는 앱에서 할 수 있습니다. 앱이 없어도 서버가 켜져 있으면 브라우저에서 `http://127.0.0.1:45277` 을 열어 연결하고 기록을 볼 수 있습니다.
 
 ```bash
 brew tap gmoon92/spyglass
@@ -53,7 +53,7 @@ brew services restart spyglass   # spyglass start 로 켰다면 대신 spyglass 
 
 ## 지우기
 
-1. 설정(⌘,)의 「연결」에서 연결을 되돌립니다. 연결은 앱에서 되돌리므로 앱을 지우기 전에 먼저 합니다.
+1. 설정(⌘,)의 「연결」에서 연결을 되돌립니다. 앱과 서버를 지운 뒤에는 할 수 없으니 먼저 합니다.
 2. 앱을 종료(⌘Q)하고 터미널에 붙여 넣습니다.
    ```bash
    brew uninstall --cask spyglass-app

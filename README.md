@@ -32,7 +32,7 @@ Your records and settings stay as they are.
 
 ## Install only the server
 
-Most people don't need this, because the app comes with the server. Install the server on its own if you want it to start when you log in and keep recording without opening the app. You still connect Claude Code and look at your records in the app.
+The app already includes the server that records your work in Claude Code, so most people don't need to install it separately. Install the server on its own if you want it to start when you log in to your Mac and keep recording even if you never open the app. You can connect Claude Code and look at your records in the app. Without the app, you can do both in a browser at `http://127.0.0.1:45277` while the server is running.
 
 ```bash
 brew tap gmoon92/spyglass
@@ -53,7 +53,7 @@ brew services restart spyglass   # if you use spyglass start, run spyglass resta
 
 ## Uninstall
 
-1. Undo the connection under Connection in Settings (⌘,). Do this first, because you need the app to do it.
+1. Undo the connection under Connection in Settings (⌘,). Do this first, because you can't do it after you remove the app and the server.
 2. Quit the app (⌘Q) and paste this into Terminal.
    ```bash
    brew uninstall --cask spyglass-app

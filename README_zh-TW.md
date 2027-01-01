@@ -32,7 +32,7 @@
 
 ## 只安裝伺服器
 
-App 裡已經包含伺服器，大多數人不需要另外安裝。如果你希望伺服器在登入時自動啟動，不打開 App 也能繼續記錄，再另外安裝伺服器。連接 Claude Code 和查看記錄仍然在 App 裡進行。
+App 裡已經包含記錄 Claude Code 操作的伺服器，大多數人不需要另外安裝。如果你希望伺服器在登入 Mac 時自動啟動，即使不打開 App 也能繼續記錄，就另外安裝伺服器。你可以在 App 裡連接 Claude Code、查看記錄。如果沒有安裝 App，只要伺服器正在執行，也可以用瀏覽器前往 `http://127.0.0.1:45277` 來連接 Claude Code、查看記錄。
 
 ```bash
 brew tap gmoon92/spyglass
@@ -53,7 +53,7 @@ brew services restart spyglass   # 如果是用 spyglass start 啟動的，請�
 
 ## 解除安裝
 
-1. 在設定（⌘,）的「連接」中取消連接。這一步需要用到 App，所以請最先做。
+1. 在設定（⌘,）的「連接」中取消連接。刪除 App 和伺服器之後就無法操作了，所以請最先做。
 2. 結束 App（⌘Q），把下面這行貼到終端機。
    ```bash
    brew uninstall --cask spyglass-app
