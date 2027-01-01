@@ -1,27 +1,79 @@
-# homebrew-spyglass
+# Spyglass for Homebrew
 
-[spyglass](https://github.com/gmoon92/claude-spyglass) — Claude Code 로컬 관측 도구의 Homebrew tap (macOS 전용).
+**English** | [한국어](README_ko.md) | [日本語](README_ja.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md)
 
-## 설치
+**[Spyglass](https://github.com/gmoon92/claude-spyglass) is a Mac app that shows you how the work you gave Claude Code went.** This repository lets you install and update it with [Homebrew](https://brew.sh).
+
+## Install the app
+
+You need a Mac, [Claude Code](https://code.claude.com/docs) and [Homebrew](https://brew.sh).
+
+1. Paste this into Terminal. The second line lets Homebrew install the app from this repository. You only need it once.
+   ```bash
+   brew tap gmoon92/spyglass
+   brew trust gmoon92/spyglass
+   brew install --cask gmoon92/spyglass/spyglass-app
+   ```
+   If Homebrew doesn't recognize `trust`, run `brew update` and paste the lines again.
+2. Open **Claude Spyglass** from your Applications folder.
+3. Connect the app to Claude Code. You can do this under Connection in Settings (⌘,). The app first shows you what will change in your settings file, and nothing changes until you apply it.
+4. Open a new terminal and send Claude Code a request. It shows up in the app.
+
+## Update the app
+
+1. Paste this into Terminal.
+   ```bash
+   brew update
+   brew upgrade --cask gmoon92/spyglass/spyglass-app
+   ```
+2. Quit the app (⌘Q) and open it again. If you only close the window, the old version keeps running.
+
+Your records and settings stay as they are.
+
+## Install only the server
+
+Most people don't need this, because the app comes with the server. Install the server on its own if you want it to start when you log in and keep recording without opening the app. You still connect Claude Code and look at your records in the app.
 
 ```bash
 brew tap gmoon92/spyglass
-brew trust gmoon92/spyglass      # 비공식 tap 은 한 번 신뢰해야 합니다(trust 명령이 없는 brew 면 건너뜁니다)
-
-# 데스크톱 앱 (Dock 앱)
-brew install --cask spyglass-app
-
-# 서버만 (CLI + 백그라운드 서비스)
-brew install spyglass
-brew services start spyglass
+brew trust gmoon92/spyglass
+brew install gmoon92/spyglass/spyglass
+brew services start spyglass     # start now, and every time you log in
 ```
 
-## 업데이트
+To start it only when you need it, use `spyglass start` and `spyglass stop` instead of the last line.
 
-- 앱: 새 버전 알림에서 "지금 업데이트" (또는 `brew upgrade --cask spyglass-app`)
-- 서버: `brew upgrade spyglass`
+If you have both, the app uses the server that is already running. Update the server separately:
 
-## 서명에 대해
+```bash
+brew update
+brew upgrade gmoon92/spyglass/spyglass
+brew services restart spyglass   # if you use spyglass start, run spyglass restart instead
+```
 
-무료 배포라 Apple Developer ID 서명·공증이 없습니다(ad-hoc 서명). cask 가 설치 직후 macOS 의
-quarantine 표시를 지워 실행되게 합니다. 이 때문에 공식 homebrew/cask 가 아니라 이 tap 에서만 배포합니다.
+## Uninstall
+
+1. Undo the connection under Connection in Settings (⌘,). Do this first, because you need the app to do it.
+2. Quit the app (⌘Q) and paste this into Terminal.
+   ```bash
+   brew uninstall --cask spyglass-app
+   ```
+3. If you installed the server on its own, remove it too.
+   ```bash
+   brew services stop spyglass
+   brew uninstall spyglass
+   ```
+4. Your records stay in `~/.spyglass/` on this Mac. To delete them as well, run this line too. Deleted records can't be recovered.
+   ```bash
+   rm -rf ~/.spyglass
+   ```
+
+## The app is not notarized by Apple
+
+Spyglass is free and is not signed with a paid Apple developer account, so Apple has not checked it. macOS normally blocks apps like this the first time you open them. When you install with Homebrew, the install file in this repository removes that block for this app only. You can read exactly what it does in [Casks/spyglass-app.rb](Casks/spyglass-app.rb).
+
+## Learn more
+
+- [About Spyglass](https://github.com/gmoon92/claude-spyglass)
+- [What's new in each version](https://github.com/gmoon92/claude-spyglass/releases)
+- [Report a problem](https://github.com/gmoon92/claude-spyglass/issues)
